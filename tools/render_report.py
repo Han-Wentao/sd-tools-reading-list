@@ -365,7 +365,7 @@ def cover(style_map):
         ["Student", "Han-Wentao"],
         ["Module", "Software Development Tools"],
         ["Assignment", "Individual major assignment 1"],
-        ["Version", "1.0.0"],
+        ["Version", "1.0.1"],
         ["Date", "4 December 2026"],
         ["Repository", "https://github.com/Han-Wentao/sd-tools-reading-list"],
     ]
