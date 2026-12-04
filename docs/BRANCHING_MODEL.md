@@ -49,6 +49,7 @@ For the individual assignment, the author performs a documented self-review of t
 | [#5](https://github.com/Han-Wentao/sd-tools-reading-list/pull/5) | `build/release-automation` | Tag-triggered release publishing, final report sync and submission verification |
 | [#6](https://github.com/Han-Wentao/sd-tools-reading-list/pull/6) | `docs/correct-quality-evidence` | Corrected coverage evidence, regenerated PDF and v1.0.1 release preparation |
 | [#7](https://github.com/Han-Wentao/sd-tools-reading-list/pull/7) | `build/release-verification` | Release checks for tag/version consistency, a persisted CLI round trip and generated-state hygiene |
+| [#8](https://github.com/Han-Wentao/sd-tools-reading-list/pull/8) | `fix/cli-visible-ids` | Full IDs in CLI output and a release workflow round trip through update and show |
 
 ## Quality gate
 
