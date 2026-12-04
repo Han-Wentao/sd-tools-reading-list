@@ -7,11 +7,11 @@ import java.io.PrintStream
 class CommandRenderer(private val out: PrintStream) {
     private companion object {
         const val STATUS_COLUMN_WIDTH = 14
-        const val SHORT_ID_LENGTH = 8
+        const val ID_COLUMN_WIDTH = 36
     }
 
     fun added(book: Book) {
-        out.println("Added ${shortId(book.id)}: ${book.title} by ${book.author}")
+        out.println("Added ${book.id}: ${book.title} by ${book.author}")
     }
 
     fun listed(books: List<Book>) {
@@ -19,15 +19,14 @@ class CommandRenderer(private val out: PrintStream) {
             out.println("No books found.")
             return
         }
-        out.println("ID       STATUS    PRIORITY  PROGRESS  TITLE")
+        out.printf("%-${ID_COLUMN_WIDTH}s %-9s %-9s %9s  %s%n", "ID", "STATUS", "PRIORITY", "PROGRESS", "TITLE")
         books.forEach { book ->
             out.printf(
-                "%-8s %-9s %-9s %3d/%-5d %s%n",
-                shortId(book.id),
+                "%-${ID_COLUMN_WIDTH}s %-9s %-9s %9s  %s%n",
+                book.id,
                 book.status,
                 book.priority,
-                book.currentPage,
-                book.totalPages,
+                "${book.currentPage}/${book.totalPages}",
                 book.title,
             )
         }
@@ -46,11 +45,11 @@ class CommandRenderer(private val out: PrintStream) {
     }
 
     fun updated(book: Book) {
-        out.println("Updated ${shortId(book.id)}: ${book.title}")
+        out.println("Updated ${book.id}: ${book.title}")
     }
 
     fun removed(book: Book) {
-        out.println("Removed ${shortId(book.id)}: ${book.title}")
+        out.println("Removed ${book.id}: ${book.title}")
     }
 
     fun next(book: Book?) {
@@ -70,6 +69,4 @@ class CommandRenderer(private val out: PrintStream) {
         out.println("Finished pages:${stats.finishedPages.toString().padStart(5)}")
         out.println("Average rating:${stats.averageRating?.let { "%.2f".format(it) } ?: "-"}")
     }
-
-    private fun shortId(id: String): String = id.take(SHORT_ID_LENGTH)
 }
