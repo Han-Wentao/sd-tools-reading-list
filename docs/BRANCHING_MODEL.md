@@ -45,7 +45,7 @@ For the individual assignment, the author performs a documented self-review of t
 | [#1](https://github.com/Han-Wentao/sd-tools-reading-list/pull/1) | `feat/build-baseline` | Reproducible Gradle Wrapper, pinned dependencies, CLI skeleton and initial CI |
 | [#2](https://github.com/Han-Wentao/sd-tools-reading-list/pull/2) | `feat/reading-list-domain` | Validated domain model, JSON persistence, complete CLI and tests |
 | [#3](https://github.com/Han-Wentao/sd-tools-reading-list/pull/3) | `feat/quality-gates-v2` | JaCoCo coverage gate, Detekt, expanded tests and quality-report upload |
-| #4 | `feat/submission-report` | Final README, project record, written branching model, report source, exported PDF and release notes |
+| [#4](https://github.com/Han-Wentao/sd-tools-reading-list/pull/4) | `feat/submission-report` | Final README, project record, written branching model, report source, exported PDF and release notes |
 
 ## Quality gate
 
@@ -61,12 +61,12 @@ A pull request is not merged unless both the push and pull-request checks are gr
 
 ## Release model
 
-After the final documentation pull request is merged:
+After the final pull request is merged:
 
-1. Run `./gradlew clean build installDist` from `main`.
+1. Run `./gradlew clean build installDist` from the merged `main`.
 2. Verify the distribution with `--help` and a persistence round trip.
-3. Create an annotated semantic-version tag such as `v1.0.0`.
-4. Publish a GitHub release from the tag with the report and packaged distribution attached.
-5. Submit the repository URL and exact tag in the assignment response.
+3. Create and push an annotated semantic-version tag such as `v1.0.0`.
+4. The tag triggers `.github/workflows/release.yml`, which rebuilds the tagged source, runs the quality gate, smoke-tests the installed distribution and creates the GitHub release.
+5. Confirm that the release contains `reading-list-1.0.0.zip` and `REPORT.pdf`, then submit the repository URL and exact tag.
 
 Release artefacts are attached to the GitHub release rather than committed to Git. This keeps the repository source-only and makes each release reproducible from its tag.

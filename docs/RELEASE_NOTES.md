@@ -19,8 +19,10 @@ The first release delivers the complete Kotlin command-line reading-list manager
 - Source repository: https://github.com/Han-Wentao/sd-tools-reading-list
 - Assessment tag: `v1.0.0`
 - Report source: `docs/REPORT.md`
-- Exported report: `docs/REPORT.pdf`
-- Runnable distribution: the `reading-list-1.0.0.zip` application distribution attached to the GitHub release
+- Exported report: `REPORT.pdf` attached to the GitHub release
+- Runnable distribution: `reading-list-1.0.0.zip` attached to the GitHub release
+
+The `v*` tag workflow rebuilds the tagged source, repeats the quality gate, smoke-tests the installed CLI and publishes both assets. The release can therefore be checked from the exact commit named by the tag rather than from a local build directory.
 
 ## Verification
 

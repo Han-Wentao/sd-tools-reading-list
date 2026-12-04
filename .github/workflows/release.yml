@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build, test and analyse the tagged source
+        run: ./gradlew clean build installDist --stacktrace
+
+      - name: Verify the runnable distribution
+        run: build/install/reading-list/bin/reading-list --help
+
+      - name: Collect release assets
+        run: |
+          mkdir -p release-assets
+          cp build/distributions/reading-list-*.zip release-assets/
+          cp docs/REPORT.pdf release-assets/
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" release-assets/* --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" release-assets/* \
+              --title "Reading List CLI ${GITHUB_REF_NAME}" \
+              --notes-file docs/RELEASE_NOTES.md \
+              --verify-tag
+          fi
