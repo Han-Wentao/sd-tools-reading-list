@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  quality-gate:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,13 +23,16 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build and test
+      - name: Build, test, analyze and enforce coverage
         run: ./gradlew clean build --stacktrace
 
-      - name: Upload test reports
-        if: failure()
+      - name: Upload quality reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-reports
-          path: build/reports/tests/test
+          name: quality-reports
+          path: |
+            build/reports/tests/test
+            build/reports/jacoco/test/html
+            build/reports/detekt
           if-no-files-found: ignore

@@ -8,7 +8,7 @@ open class AppException(
 
 class ValidationException(message: String) : AppException(message, 2)
 
-class UsageException(message: String) : AppException(message, 2)
+class UsageException(message: String, cause: Throwable? = null) : AppException(message, 2, cause)
 
 class BookNotFoundException(id: String) : AppException("Book not found: $id", 3)
 

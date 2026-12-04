@@ -5,6 +5,11 @@ import com.hanwentao.readinglist.domain.ReadingStats
 import java.io.PrintStream
 
 class CommandRenderer(private val out: PrintStream) {
+    private companion object {
+        const val STATUS_COLUMN_WIDTH = 14
+        const val SHORT_ID_LENGTH = 8
+    }
+
     fun added(book: Book) {
         out.println("Added ${shortId(book.id)}: ${book.title} by ${book.author}")
     }
@@ -59,12 +64,12 @@ class CommandRenderer(private val out: PrintStream) {
     fun stats(stats: ReadingStats) {
         out.println("Books:         ${stats.totalBooks}")
         stats.byStatus.forEach { (status, count) ->
-            out.println("${status.name.padEnd(14)} $count")
+            out.println("${status.name.padEnd(STATUS_COLUMN_WIDTH)} $count")
         }
         out.println("Pages read:    ${stats.pagesRead}")
         out.println("Finished pages:${stats.finishedPages.toString().padStart(5)}")
         out.println("Average rating:${stats.averageRating?.let { "%.2f".format(it) } ?: "-"}")
     }
 
-    private fun shortId(id: String): String = id.take(8)
+    private fun shortId(id: String): String = id.take(SHORT_ID_LENGTH)
 }

@@ -2,6 +2,7 @@ package com.hanwentao.readinglist.domain
 
 import kotlinx.serialization.Serializable
 import java.time.Instant
+import java.time.format.DateTimeParseException
 import java.util.Locale
 
 @Serializable
@@ -53,29 +54,17 @@ object BookRules {
     fun validate(book: Book): Book {
         val normalizedTitle = requireText(book.title, "title", MAX_TITLE_LENGTH)
         val normalizedAuthor = requireText(book.author, "author", MAX_AUTHOR_LENGTH)
-        if (book.id.isBlank()) {
-            throw ValidationException("Book id must not be blank")
+        ensure(book.id.isNotBlank()) { "Book id must not be blank" }
+        ensure(book.totalPages in 1..MAX_PAGES) { "totalPages must be between 1 and $MAX_PAGES" }
+        ensure(book.currentPage in 0..book.totalPages) { "currentPage must be between 0 and totalPages" }
+        ensure(book.status != ReadingStatus.FINISHED || book.currentPage == book.totalPages) {
+            "A finished book must be marked at its final page"
         }
-        if (book.totalPages !in 1..MAX_PAGES) {
-            throw ValidationException("totalPages must be between 1 and $MAX_PAGES")
+        ensure(book.rating == null || book.rating in 1..5) { "rating must be between 1 and 5" }
+        ensure(book.rating == null || book.status == ReadingStatus.FINISHED) {
+            "Only finished books can have a rating"
         }
-        if (book.currentPage !in 0..book.totalPages) {
-            throw ValidationException("currentPage must be between 0 and totalPages")
-        }
-        if (book.status == ReadingStatus.FINISHED && book.currentPage != book.totalPages) {
-            throw ValidationException("A finished book must be marked at its final page")
-        }
-        if (book.rating != null && book.rating !in 1..5) {
-            throw ValidationException("rating must be between 1 and 5")
-        }
-        if (book.rating != null && book.status != ReadingStatus.FINISHED) {
-            throw ValidationException("Only finished books can have a rating")
-        }
-        try {
-            Instant.parse(book.createdAt)
-        } catch (_: Exception) {
-            throw ValidationException("createdAt must be an ISO-8601 instant")
-        }
+        validateCreatedAt(book.createdAt)
 
         val normalizedTags = book.tags
             .map(::normalizeTag)
@@ -102,15 +91,25 @@ object BookRules {
 
     private fun normalizeTag(value: String): String {
         val normalized = value.trim().lowercase(Locale.ROOT).replace(Regex("\\s+"), "-")
-        if (normalized.isEmpty()) {
-            throw ValidationException("tags must not contain blank values")
-        }
-        if (normalized.length > MAX_TAG_LENGTH) {
-            throw ValidationException("each tag must not exceed $MAX_TAG_LENGTH characters")
-        }
-        if (!normalized.matches(Regex("[a-z0-9][a-z0-9-]*"))) {
-            throw ValidationException("tags may contain only letters, numbers and hyphens")
+        ensure(normalized.isNotEmpty()) { "tags must not contain blank values" }
+        ensure(normalized.length <= MAX_TAG_LENGTH) { "each tag must not exceed $MAX_TAG_LENGTH characters" }
+        ensure(normalized.matches(Regex("[a-z0-9][a-z0-9-]*"))) {
+            "tags may contain only letters, numbers and hyphens"
         }
         return normalized
+    }
+
+    private fun validateCreatedAt(value: String) {
+        try {
+            Instant.parse(value)
+        } catch (_: DateTimeParseException) {
+            throw ValidationException("createdAt must be an ISO-8601 instant")
+        }
+    }
+
+    private inline fun ensure(condition: Boolean, message: () -> String) {
+        if (!condition) {
+            throw ValidationException(message())
+        }
     }
 }
