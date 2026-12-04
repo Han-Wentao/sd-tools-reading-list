@@ -134,7 +134,7 @@ The persisted JSON also carries a `schemaVersion`, so incompatible future snapsh
 The latest local and CI runs are green:
 
 - 29 JUnit tests, 0 failures.
-- 92.65% line coverage (416 covered, 33 missed).
+- 92.49% line coverage (419 covered, 34 missed).
 - 70.35% branch coverage (159 covered, 67 missed).
 - JaCoCo line-coverage gate: 80%.
 - Detekt: no unresolved findings.
@@ -144,9 +144,9 @@ The test suite covers domain validation, progress transitions, duplicate detecti
 
 ## Release and submission
 
-The assessed release is [v1.0.0](https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.0). Pushing a `v*` tag runs `.github/workflows/release.yml`, which rebuilds and verifies the tagged source and publishes the runnable distribution together with this report. Release assets are attached to the GitHub release rather than committed to Git.
+The assessed release is [v1.0.1](https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.1). Pushing a `v*` tag runs `.github/workflows/release.yml`, which rebuilds and verifies the tagged source and publishes the runnable distribution together with this report. Release assets are attached to the GitHub release rather than committed to Git.
 
-The complete submission consists of the repository URL, the exported PDF at [`docs/REPORT.pdf`](docs/REPORT.pdf), and the exact release tag `v1.0.0`.
+The complete submission consists of the repository URL, the exported PDF at [`docs/REPORT.pdf`](docs/REPORT.pdf), and the exact release tag `v1.0.1`.
 
 ## Branching model and pull-request history
 
@@ -159,6 +159,7 @@ The repository uses short-lived branches from `main`, one purpose per branch, a 
 | [#3](https://github.com/Han-Wentao/sd-tools-reading-list/pull/3) | `feat/quality-gates-v2` | JaCoCo, Detekt and expanded quality-gate tests |
 | [#4](https://github.com/Han-Wentao/sd-tools-reading-list/pull/4) | `feat/submission-report` | Final README, project record, report source, PDF export and release notes |
 | [#5](https://github.com/Han-Wentao/sd-tools-reading-list/pull/5) | `build/release-automation` | Tag-triggered release publishing, final report sync and submission verification |
+| [#6](https://github.com/Han-Wentao/sd-tools-reading-list/pull/6) | `docs/correct-quality-evidence` | Corrected coverage evidence, regenerated PDF and v1.0.1 release preparation |
 
 ## Reflection
 
@@ -172,7 +173,7 @@ The main trade-off is deliberate: the application remains a single-module CLI ra
 - [`docs/REPORT.md`](docs/REPORT.md) - assignment report source.
 - [`docs/REPORT.pdf`](docs/REPORT.pdf) - exported report for submission.
 - [`docs/PROJECT_RECORD.md`](docs/PROJECT_RECORD.md) - decisions, task ownership and toolchain state.
-- [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) - v1.0.0 release summary and verification evidence.
+- [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) - v1.0.1 release summary and verification evidence.
 
 ## References
 

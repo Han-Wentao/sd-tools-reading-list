@@ -1,26 +1,27 @@
-# Version 1.0.0 release notes
+# Version 1.0.1 release notes
 
 Release date: 4 December 2026
 
 ## Summary
 
-The first release delivers the complete Kotlin command-line reading-list manager for the Software Development Tools individual assignment. It supports adding, listing, showing, updating and removing books, filtering by status, recommending the next unfinished book, and reporting status and page statistics. Data is stored in a versioned local JSON library with atomic replacement.
+The v1.0.1 release delivers the complete Kotlin command-line reading-list manager for the Software Development Tools individual assignment. It supports adding, listing, showing, updating and removing books, filtering by status, recommending the next unfinished book, and reporting status and page statistics. Data is stored in a versioned local JSON library with atomic replacement. This patch release corrects the coverage totals recorded in the submission evidence and regenerates the report PDF.
 
 ## Quality evidence
 
 - Gradle Wrapper 9.8.2 and all dependency versions are pinned.
 - The normal `clean build` runs compilation, tests, Detekt and the JaCoCo coverage gate.
-- The release candidate has 29 passing JUnit tests and 92.65% line coverage.
+- The release candidate has 29 passing JUnit tests and 92.49% line coverage (419 covered, 34 missed).
+- Branch coverage is 70.35% (159 covered, 67 missed).
 - Detekt reports zero unresolved findings and no suppressions.
 - GitHub Actions runs the same build on every push and pull request.
 
 ## Submission artifacts
 
 - Source repository: https://github.com/Han-Wentao/sd-tools-reading-list
-- Assessment tag: `v1.0.0`
+- Assessment tag: `v1.0.1`
 - Report source: `docs/REPORT.md`
 - Exported report: `REPORT.pdf` attached to the GitHub release
-- Runnable distribution: `reading-list-1.0.0.zip` attached to the GitHub release
+- Runnable distribution: `reading-list-1.0.1.zip` attached to the GitHub release
 
 The `v*` tag workflow rebuilds the tagged source, repeats the quality gate, smoke-tests the installed CLI and publishes both assets. The release can therefore be checked from the exact commit named by the tag rather than from a local build directory.
 

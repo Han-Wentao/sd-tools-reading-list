@@ -15,6 +15,7 @@ The repository is the authoritative record. Each entry below identifies the chan
 | 4 December 2026 | Added tests, coverage enforcement and static analysis | Integrated JUnit, JaCoCo and Detekt into the normal build. Set an 80% line-coverage gate as a regression threshold and fixed Detekt findings by simplifying production code rather than suppressing rules. | Pull request #3 |
 | 4 December 2026 | Prepared the submission report and release evidence | Exported the Markdown report to PDF, documented the branching and release model, and recorded the v1.0.0 verification procedure so the submitted tag can be checked from a clean clone. | Pull request #4 |
 | 4 December 2026 | Added tag-triggered release publishing and completed the submission package | Made the tag the authoritative release input, repeated the quality gate in the release workflow, smoke-tested the installed CLI and attached the distribution and PDF so the assessor can verify the exact submitted tag. | Pull request #5 |
+| 4 December 2026 | Corrected the reported coverage totals and prepared v1.0.1 | Re-read the generated JaCoCo CSV after a clean build and replaced stale totals with the measured 419/34 line result and 159/67 branch result. Regenerated the PDF so the report, README and release evidence agree. | Pull request #6 |
 
 ## Current toolchain state
 
@@ -28,7 +29,7 @@ The repository is the authoritative record. Each entry below identifies the chan
 | Static analysis | Detekt default rules plus project configuration; no suppressions |
 | Continuous integration | GitHub Actions runs `./gradlew clean build --stacktrace` on every push and pull request |
 | Documentation | README, report source, exported PDF, branching model and this record |
-| Release | Version 1.0.0 distribution and annotated tag, validated from `main` |
+| Release | Version 1.0.1 distribution and annotated tag, validated from `main` |
 
 ## Maintenance rule
 
