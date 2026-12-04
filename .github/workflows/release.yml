@@ -27,8 +27,25 @@ jobs:
       - name: Build, test and analyse the tagged source
         run: ./gradlew clean build installDist --stacktrace
 
-      - name: Verify the runnable distribution
-        run: build/install/reading-list/bin/reading-list --help
+      - name: Verify project version matches tag
+        run: |
+          project_version="$(sed -n 's/^version = "\(.*\)"/\1/p' build.gradle.kts | head -n 1)"
+          test -n "$project_version"
+          test "v${project_version}" = "${GITHUB_REF_NAME}"
+
+      - name: Verify the runnable distribution and persistence
+        run: |
+          cli="build/install/reading-list/bin/reading-list"
+          "$cli" --help
+          data_file="$(mktemp -d)/library.json"
+          "$cli" --data "$data_file" add \
+            --title "Release verification" \
+            --author "CI" \
+            --pages 100 \
+            --priority high
+          listed="$("$cli" --data "$data_file" list)"
+          printf '%s\n' "$listed"
+          grep -F "Release verification" <<<"$listed"
 
       - name: Collect release assets
         run: |

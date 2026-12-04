@@ -29,7 +29,7 @@ The domain was kept deliberately compact so that the assessment focus remains on
 | Static analysis with no unresolved findings | Detekt integrated into `check`; current run has zero findings and no suppressions |
 | README and report | Complete README plus this Markdown source and exported PDF |
 | Project record | `docs/PROJECT_RECORD.md` records decisions, task ownership and the state of the toolchain |
-| Professional repository history | Six purposeful `feat/`, `build/` and `docs/` branches merged through pull requests, with CI evidence |
+| Professional repository history | Seven purposeful `feat/`, `build/` and `docs/` branches merged through pull requests, with CI evidence |
 | Versioned submission | Annotated release tag and packaged distribution published from `main` |
 
 ## 3. Architecture
@@ -101,10 +101,11 @@ The history is organised as a sequence of small, reviewable changes:
 | #4 | `feat/submission-report` | README, project record, report, PDF export and release documentation |
 | #5 | `build/release-automation` | Tag-triggered release publishing, report sync and submission verification |
 | #6 | `docs/correct-quality-evidence` | Corrected coverage evidence, regenerated PDF and v1.0.1 release preparation |
+| #7 | `build/release-verification` | Release checks for tag/version consistency, a persisted CLI round trip and generated-state hygiene |
 
 Each branch was opened as a normal pull request against `main`. Pull request #3 was merged only after both its push and pull-request CI checks passed. The pull-request descriptions record the change scope and verification commands. The commit graph therefore records how the application was built, rather than compressing the work into a single final commit.
 
-The branching model is documented in `docs/BRANCHING_MODEL.md`. It describes naming, commit rules, the quality gate, merge policy and the release process. The contemporaneous decision and task record is kept in `docs/PROJECT_RECORD.md`. Pull request #5 made a version tag the release input: the tag rebuilds the exact source, repeats the quality gate, smoke-tests the installed CLI and attaches the distribution and PDF to the GitHub release. Pull request #6 corrects the reported coverage totals from the generated JaCoCo data and regenerates the PDF before the assessed v1.0.1 release.
+The branching model is documented in `docs/BRANCHING_MODEL.md`. It describes naming, commit rules, the quality gate, merge policy and the release process. The contemporaneous decision and task record is kept in `docs/PROJECT_RECORD.md`. Pull request #5 made a version tag the release input: the tag rebuilds the exact source, repeats the quality gate, smoke-tests the installed CLI and attaches the distribution and PDF to the GitHub release. Pull request #6 corrects the reported coverage totals from the generated JaCoCo data and regenerates the PDF. Pull request #7 makes the release workflow reject a tag that does not match the project version and verifies an add/list persistence round trip in addition to `--help` before publishing the assessed v1.0.1 release.
 
 ## 8. Reflection
 
@@ -112,7 +113,7 @@ The toolchain changed the implementation in several concrete ways. The coverage 
 
 The most important design decision was to keep the domain separate from both the CLI and the file system. This made it possible to test duplicate detection, ranking and statistics without invoking a process or creating a file. It also kept the service independent of serialization details.
 
-A reasonable next step would be to add migration code for future schema versions and a small integration test that launches the installed distribution as an external process. Those additions are not required for the current scope, and introducing a migration framework before a second schema exists would add complexity without evidence.
+Future work could add schema migrations and an external-process integration test. Neither is required for this scope; adding a migration framework before a second schema exists would add complexity without evidence.
 
 ## Appendix A: AI assistance disclosure
 

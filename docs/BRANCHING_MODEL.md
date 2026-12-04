@@ -48,6 +48,7 @@ For the individual assignment, the author performs a documented self-review of t
 | [#4](https://github.com/Han-Wentao/sd-tools-reading-list/pull/4) | `feat/submission-report` | Final README, project record, written branching model, report source, exported PDF and release notes |
 | [#5](https://github.com/Han-Wentao/sd-tools-reading-list/pull/5) | `build/release-automation` | Tag-triggered release publishing, final report sync and submission verification |
 | [#6](https://github.com/Han-Wentao/sd-tools-reading-list/pull/6) | `docs/correct-quality-evidence` | Corrected coverage evidence, regenerated PDF and v1.0.1 release preparation |
+| [#7](https://github.com/Han-Wentao/sd-tools-reading-list/pull/7) | `build/release-verification` | Release checks for tag/version consistency, a persisted CLI round trip and generated-state hygiene |
 
 ## Quality gate
 
@@ -68,7 +69,7 @@ After the final pull request is merged:
 1. Run `./gradlew clean build installDist` from the merged `main`.
 2. Verify the distribution with `--help` and a persistence round trip.
 3. Create and push an annotated semantic-version tag such as `v1.0.1`.
-4. The tag triggers `.github/workflows/release.yml`, which rebuilds the tagged source, runs the quality gate, smoke-tests the installed distribution and creates the GitHub release.
+4. The tag triggers `.github/workflows/release.yml`, which rejects a version/tag mismatch, rebuilds the tagged source, runs the quality gate, smoke-tests `--help` plus a persisted add/list round trip, and creates the GitHub release.
 5. Confirm that the release contains `reading-list-1.0.1.zip` and `REPORT.pdf`, then submit the repository URL and exact tag.
 
 Release artefacts are attached to the GitHub release rather than committed to Git. This keeps the repository source-only and makes each release reproducible from its tag.
