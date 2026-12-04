@@ -24,7 +24,7 @@ The v1.0.1 release delivers the complete Kotlin command-line reading-list manage
 - Exported report: `REPORT.pdf` attached to the GitHub release
 - Runnable distribution: `reading-list-1.0.1.zip` attached to the GitHub release
 
-The `v*` tag workflow checks that the project version matches the tag, rebuilds the tagged source, repeats the quality gate, smoke-tests `--help` plus a persisted add/list round trip, and publishes both assets. The release can therefore be checked from the exact commit named by the tag rather than from a local build directory.
+The `v*` tag workflow checks that the project version matches the tag, rebuilds the tagged source, repeats the quality gate, smoke-tests `--help` plus a persisted add/update/show/list round trip, and publishes both assets. The release can therefore be checked from the exact commit named by the tag rather than from a local build directory.
 
 ## Verification
 
