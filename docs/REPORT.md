@@ -2,12 +2,10 @@
 
 ## Assignment report
 
-Student: Han-Wentao
-Module: Software Development Tools
-Assignment: Individual major assignment 1
-Repository: https://github.com/Han-Wentao/sd-tools-reading-list
-Version: 1.0.1
-Date: 4 December 2026
+Student: Han-Wentao | Module: Software Development Tools | Assignment: Individual major assignment 1
+Repository: https://github.com/Han-Wentao/sd-tools-reading-list | Final tag: `v1.0.2`
+Release: https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.2
+Version: 1.0.2 | Date: 4 December 2026
 
 ## 1. Purpose and scope
 
@@ -29,8 +27,8 @@ The domain was kept deliberately compact so that the assessment focus remains on
 | Static analysis with no unresolved findings | Detekt integrated into `check`; current run has zero findings and no suppressions |
 | README and report | Complete README plus this Markdown source and exported PDF |
 | Project record | `docs/PROJECT_RECORD.md` records decisions, task ownership and the state of the toolchain |
-| Professional repository history | Eight purposeful `feat/`, `build/`, `docs/` and `fix/` branches merged through pull requests, with CI evidence |
-| Versioned submission | Annotated release tag and packaged distribution published from `main` |
+| Professional repository history | Nine purposeful `feat/`, `build/`, `docs/` and `fix/` branches merged through pull requests, with CI evidence |
+| Versioned submission | Annotated `v1.0.2` release tag, packaged distribution and report published from `main` |
 
 ## 3. Architecture
 
@@ -104,12 +102,21 @@ The history is organised as a sequence of small, reviewable changes:
 | #6 | `docs/correct-quality-evidence` | Corrected coverage evidence, regenerated PDF and v1.0.1 release preparation |
 | #7 | `build/release-verification` | Release checks for tag/version consistency, a persisted CLI round trip and generated-state hygiene |
 | #8 | `fix/cli-visible-ids` | Full IDs in CLI output and an update/show persistence check in the release workflow |
+| #9 | `docs/final-submission-links` | Repository and final release links embedded in the report, with the v1.0.2 submission package |
 
 Each branch was opened as a normal pull request against `main`. Pull request #3 was merged only after both its push and pull-request CI checks passed. The pull-request descriptions record the change scope and verification commands. The commit graph therefore records how the application was built, rather than compressing the work into a single final commit.
 
-The branching model is documented in `docs/BRANCHING_MODEL.md`. It describes naming, commit rules, the quality gate, merge policy and the release process. The contemporaneous decision and task record is kept in `docs/PROJECT_RECORD.md`. Pull request #5 made a version tag the release input: the tag rebuilds the exact source, repeats the quality gate, smoke-tests the installed CLI and attaches the distribution and PDF to the GitHub release. Pull request #6 corrects the reported coverage totals from the generated JaCoCo data and regenerates the PDF. Pull request #7 makes the release workflow reject a tag that does not match the project version and verifies an add/list persistence round trip in addition to `--help` before publishing the assessed v1.0.1 release. Pull request #8 fixes a usability defect found during acceptance testing: the CLI previously displayed only the first eight characters of a UUID while commands required the complete value. Full identifiers are now shown, and the release workflow exercises add, update, show and list across separate process invocations.
+Pull request #9 adds the repository and final release links directly to this report and produces the final v1.0.2 PDF attached to the release. The branching model is documented in `docs/BRANCHING_MODEL.md`. It describes naming, commit rules, the quality gate, merge policy and the release process. The contemporaneous decision and task record is kept in `docs/PROJECT_RECORD.md`. Pull request #5 made a version tag the release input: the tag rebuilds the exact source, repeats the quality gate, smoke-tests the installed CLI and attaches the distribution and PDF to the GitHub release. Pull request #6 corrects the reported coverage totals from the generated JaCoCo data and regenerates the PDF. Pull request #7 makes the release workflow reject a tag that does not match the project version and verifies an add/list persistence round trip in addition to `--help` before publishing the assessed v1.0.1 release. Pull request #8 fixes a usability defect found during acceptance testing: the CLI previously displayed only the first eight characters of a UUID while commands required the complete value. Full identifiers are now shown, and the release workflow exercises add, update, show and list across separate process invocations.
 
-## 8. Reflection
+## 8. Submission links
+
+- Repository: https://github.com/Han-Wentao/sd-tools-reading-list
+- Final Git tag: `v1.0.2`
+- Final Release: https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.2
+- Report source: `docs/REPORT.md`
+- Exported report: `REPORT.pdf`, attached to the final release
+
+## 9. Reflection
 
 The toolchain changed the implementation in several concrete ways. The coverage gate made the untested error paths visible, especially command failures and malformed persistence. Detekt caused the parser and renderer to be decomposed into smaller functions, which also made their tests easier to write. The strict JSON contract forced the persistence layer to distinguish unsupported schemas, malformed JSON and I/O failures. CI made the build command itself a shared contract rather than a personal habit.
 
