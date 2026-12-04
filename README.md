@@ -145,9 +145,9 @@ The test suite covers domain validation, progress transitions, duplicate detecti
 
 ## Release and submission
 
-The assessed release is [v1.0.1](https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.1). Pushing a `v*` tag runs `.github/workflows/release.yml`, which checks that the project version matches the tag, rebuilds and quality-checks the tagged source, verifies a persisted CLI round trip, and publishes the runnable distribution together with this report. Release assets are attached to the GitHub release rather than committed to Git.
+The assessed release is [v1.0.2](https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.2). Pushing a `v*` tag runs `.github/workflows/release.yml`, which checks that the project version matches the tag, rebuilds and quality-checks the tagged source, verifies a persisted CLI round trip, and publishes the runnable distribution together with this report. Release assets are attached to the GitHub release rather than committed to Git.
 
-The complete submission consists of the repository URL, the exported PDF at [`docs/REPORT.pdf`](docs/REPORT.pdf), and the exact release tag `v1.0.1`.
+The complete submission consists of the repository URL, the exported PDF at [`docs/REPORT.pdf`](docs/REPORT.pdf), and the exact release tag `v1.0.2`.
 
 ## Branching model and pull-request history
 
@@ -163,6 +163,7 @@ The repository uses short-lived branches from `main`, one purpose per branch, a 
 | [#6](https://github.com/Han-Wentao/sd-tools-reading-list/pull/6) | `docs/correct-quality-evidence` | Corrected coverage evidence, regenerated PDF and v1.0.1 release preparation |
 | [#7](https://github.com/Han-Wentao/sd-tools-reading-list/pull/7) | `build/release-verification` | Added tag/version, persisted CLI and generated-state checks to release verification |
 | [#8](https://github.com/Han-Wentao/sd-tools-reading-list/pull/8) | `fix/cli-visible-ids` | Made displayed IDs usable for subsequent commands and extended the release smoke test through update/show |
+| [#9](https://github.com/Han-Wentao/sd-tools-reading-list/pull/9) | `docs/final-submission-links` | Added the repository and final release links directly to the report and published the v1.0.2 submission package |
 
 ## Reflection
 
@@ -176,7 +177,7 @@ The main trade-off is deliberate: the application remains a single-module CLI ra
 - [`docs/REPORT.md`](docs/REPORT.md) - assignment report source.
 - [`docs/REPORT.pdf`](docs/REPORT.pdf) - exported report for submission.
 - [`docs/PROJECT_RECORD.md`](docs/PROJECT_RECORD.md) - decisions, task ownership and toolchain state.
-- [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) - v1.0.1 release summary and verification evidence.
+- [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) - v1.0.2 release summary and verification evidence.
 
 ## References
 

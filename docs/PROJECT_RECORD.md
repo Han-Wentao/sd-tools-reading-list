@@ -18,6 +18,7 @@ The repository is the authoritative record. Each entry below identifies the chan
 | 4 December 2026 | Corrected the reported coverage totals and prepared v1.0.1 | Re-read the generated JaCoCo CSV after a clean build and replaced stale totals with the measured 419/34 line result and 159/67 branch result. Regenerated the PDF so the report, README and release evidence agree. | Pull request #6 |
 | 4 December 2026 | Closed the release verification gap | Matched the documented release process to the executable workflow: the tag must equal the Gradle project version, the installed distribution must complete a persisted add/list round trip before release assets are published, and generated Kotlin session state is excluded from version control. | Pull request #7 |
 | 4 December 2026 | Fixed CLI identifier usability and strengthened release verification | Acceptance testing showed that displayed eight-character IDs could not be passed to update, show or remove. The CLI now prints full IDs, tests assert that they remain usable across invocations, and the release workflow updates and shows a persisted book before publishing. The clean build records 417/34 line and 159/67 branch counts. | Pull request #8 |
+| 4 December 2026 | Embedded final submission links in the report | The assessment report must carry the repository and exact release reference rather than relying on separate submission notes. Added both links to the report metadata and a dedicated submission section, regenerated the PDF, and prepared v1.0.2. | Pull request #9 |
 
 ## Current toolchain state
 
@@ -31,7 +32,7 @@ The repository is the authoritative record. Each entry below identifies the chan
 | Static analysis | Detekt default rules plus project configuration; no suppressions |
 | Continuous integration | GitHub Actions runs `./gradlew clean build --stacktrace` on every push and pull request |
 | Documentation | README, report source, exported PDF, branching model and this record |
-| Release | Version 1.0.1 distribution and annotated tag, validated from `main` |
+| Release | Version 1.0.2 distribution, annotated tag and report with submission links, validated from `main` |
 
 ## Maintenance rule
 

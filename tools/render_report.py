@@ -289,7 +289,7 @@ def build_story(markdown: str, style_map):
         if line.startswith("## "):
             flush_paragraph()
             flush_bullets()
-            if line[3:].startswith("Appendix A:"):
+            if line[3:].startswith("Appendix A:") or line[3:].startswith("8. Submission links"):
                 story.append(PageBreak())
             story.append(Paragraph(inline_markup(line[3:]), style_map["h1"]))
             story.append(Rule(CONTENT_WIDTH, TEAL, 1.0))
@@ -365,9 +365,11 @@ def cover(style_map):
         ["Student", "Han-Wentao"],
         ["Module", "Software Development Tools"],
         ["Assignment", "Individual major assignment 1"],
-        ["Version", "1.0.1"],
+        ["Version", "1.0.2"],
         ["Date", "4 December 2026"],
         ["Repository", "https://github.com/Han-Wentao/sd-tools-reading-list"],
+        ["Final tag", "v1.0.2"],
+        ["Release", "https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.2"],
     ]
     detail_data = [[Paragraph(f"<b>{label}</b>", meta_style), Paragraph(inline_markup(value), meta_style)] for label, value in details]
     detail_table = Table(detail_data, colWidths=[32 * mm, CONTENT_WIDTH - 32 * mm], hAlign="LEFT")

@@ -1,10 +1,10 @@
-# Version 1.0.1 release notes
+# Version 1.0.2 release notes
 
 Release date: 4 December 2026
 
 ## Summary
 
-The v1.0.1 release delivers the complete Kotlin command-line reading-list manager for the Software Development Tools individual assignment. It supports adding, listing, showing, updating and removing books, filtering by status, recommending the next unfinished book, and reporting status and page statistics. Data is stored in a versioned local JSON library with atomic replacement. This patch release corrects the coverage totals recorded in the submission evidence, regenerates the report PDF, and fixes CLI output so the full book identifier can be passed directly to update, show and remove.
+The v1.0.2 release is the final Assignment 1 submission package. It contains the complete Kotlin command-line reading-list manager, its reproducible Gradle build, automated tests and analysis, the professional repository history, and the exported report. The report now contains the GitHub repository URL, the exact final Git tag and a direct link to this release.
 
 ## Quality evidence
 
@@ -19,10 +19,11 @@ The v1.0.1 release delivers the complete Kotlin command-line reading-list manage
 ## Submission artifacts
 
 - Source repository: https://github.com/Han-Wentao/sd-tools-reading-list
-- Assessment tag: `v1.0.1`
+- Assessment tag: `v1.0.2`
+- Final release: https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.2
 - Report source: `docs/REPORT.md`
-- Exported report: `REPORT.pdf` attached to the GitHub release
-- Runnable distribution: `reading-list-1.0.1.zip` attached to the GitHub release
+- Exported report: `REPORT.pdf` attached to this GitHub release
+- Runnable distribution: `reading-list-1.0.2.zip` attached to this GitHub release
 
 The `v*` tag workflow checks that the project version matches the tag, rebuilds the tagged source, repeats the quality gate, smoke-tests `--help` plus a persisted add/update/show/list round trip, and publishes both assets. The release can therefore be checked from the exact commit named by the tag rather than from a local build directory.
 
