@@ -14,6 +14,7 @@ The repository is the authoritative record. Each entry below identifies the chan
 | 4 December 2026 | Implemented the reading-list domain, CLI and JSON persistence | Kept domain rules independent of parsing and file I/O so validation, ranking and statistics can be tested directly. Added a schema version and atomic file replacement because persisted data is an external contract. | Pull request #2 |
 | 4 December 2026 | Added tests, coverage enforcement and static analysis | Integrated JUnit, JaCoCo and Detekt into the normal build. Set an 80% line-coverage gate as a regression threshold and fixed Detekt findings by simplifying production code rather than suppressing rules. | Pull request #3 |
 | 4 December 2026 | Prepared the submission report and release evidence | Exported the Markdown report to PDF, documented the branching and release model, and recorded the v1.0.0 verification procedure so the submitted tag can be checked from a clean clone. | Pull request #4 |
+| 4 December 2026 | Added tag-triggered release publishing and completed the submission package | Made the tag the authoritative release input, repeated the quality gate in the release workflow, smoke-tested the installed CLI and attached the distribution and PDF so the assessor can verify the exact submitted tag. | Pull request #5 |
 
 ## Current toolchain state
 

@@ -1,6 +1,7 @@
 # Reading List CLI
 
 [![CI](https://github.com/Han-Wentao/sd-tools-reading-list/actions/workflows/ci.yml/badge.svg)](https://github.com/Han-Wentao/sd-tools-reading-list/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Han-Wentao/sd-tools-reading-list)](https://github.com/Han-Wentao/sd-tools-reading-list/releases/latest)
 
 A Kotlin command-line reading-list manager for the Software Development Tools individual assignment. It tracks books, reading progress, priorities, tags, ratings and summary statistics in a local JSON library.
 
@@ -141,6 +142,12 @@ The latest local and CI runs are green:
 
 The test suite covers domain validation, progress transitions, duplicate detection, priority recommendation, statistics, parser failures, CLI exit codes and JSON persistence failures.
 
+## Release and submission
+
+The assessed release is [v1.0.0](https://github.com/Han-Wentao/sd-tools-reading-list/releases/tag/v1.0.0). Pushing a `v*` tag runs `.github/workflows/release.yml`, which rebuilds and verifies the tagged source and publishes the runnable distribution together with this report. Release assets are attached to the GitHub release rather than committed to Git.
+
+The complete submission consists of the repository URL, the exported PDF at [`docs/REPORT.pdf`](docs/REPORT.pdf), and the exact release tag `v1.0.0`.
+
 ## Branching model and pull-request history
 
 The repository uses short-lived branches from `main`, one purpose per branch, a green CI quality gate and merge commits through pull requests. The full model and history are recorded in [`docs/BRANCHING_MODEL.md`](docs/BRANCHING_MODEL.md).
@@ -150,7 +157,8 @@ The repository uses short-lived branches from `main`, one purpose per branch, a 
 | [#1](https://github.com/Han-Wentao/sd-tools-reading-list/pull/1) | `feat/build-baseline` | Gradle wrapper, pinned dependencies and CI baseline |
 | [#2](https://github.com/Han-Wentao/sd-tools-reading-list/pull/2) | `feat/reading-list-domain` | Domain model, CLI, persistence and tests |
 | [#3](https://github.com/Han-Wentao/sd-tools-reading-list/pull/3) | `feat/quality-gates-v2` | JaCoCo, Detekt and expanded quality-gate tests |
-| #4 | `feat/submission-report` | Final README, project record, report source, PDF export and release notes |
+| [#4](https://github.com/Han-Wentao/sd-tools-reading-list/pull/4) | `feat/submission-report` | Final README, project record, report source, PDF export and release notes |
+| [#5](https://github.com/Han-Wentao/sd-tools-reading-list/pull/5) | `build/release-automation` | Tag-triggered release publishing, final report sync and submission verification |
 
 ## Reflection
 
