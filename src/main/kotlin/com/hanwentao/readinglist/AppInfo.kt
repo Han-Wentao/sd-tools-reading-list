@@ -2,7 +2,7 @@ package com.hanwentao.readinglist
 
 object AppInfo {
     const val NAME = "reading-list"
-    const val VERSION = "0.2.0"
+    const val VERSION = "1.0.0"
 
     val usage: String = """
         Usage: reading-list [--data <file>] <command> [options]

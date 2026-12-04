@@ -1,0 +1,34 @@
+# Project Record
+
+## Purpose and ownership
+
+This record documents the decisions, task ownership and toolchain state for the individual reading-list assignment. Han-Wentao owned the repository, implementation, tests, analysis configuration, documentation and release evidence. There was no team allocation for Assignment 1.
+
+The repository is the authoritative record. Each entry below identifies the change made, the reason for it and the pull request that contains the evidence.
+
+## Decision and progress log
+
+| Date | Work completed | Decision and reason | Evidence |
+| --- | --- | --- | --- |
+| 3 December 2026 | Created the Kotlin repository and build baseline | Used the committed Gradle Wrapper and pinned dependency versions so a clean laboratory checkout does not depend on a system Gradle installation. | Initial repository commit; pull request #1 |
+| 4 December 2026 | Implemented the reading-list domain, CLI and JSON persistence | Kept domain rules independent of parsing and file I/O so validation, ranking and statistics can be tested directly. Added a schema version and atomic file replacement because persisted data is an external contract. | Pull request #2 |
+| 4 December 2026 | Added tests, coverage enforcement and static analysis | Integrated JUnit, JaCoCo and Detekt into the normal build. Set an 80% line-coverage gate as a regression threshold and fixed Detekt findings by simplifying production code rather than suppressing rules. | Pull request #3 |
+| 4 December 2026 | Prepared the submission report and release evidence | Exported the Markdown report to PDF, documented the branching and release model, and recorded the v1.0.0 verification procedure so the submitted tag can be checked from a clean clone. | Pull request #4 |
+
+## Current toolchain state
+
+| Area | State |
+| --- | --- |
+| Language and runtime | Kotlin 2.5.0 on Java 17 |
+| Build | Gradle 9.8.2 through the committed Wrapper |
+| Dependencies | Versions pinned in `gradle/libs.versions.toml` |
+| Tests | JUnit 5, with domain, parser, CLI and persistence coverage |
+| Coverage | JaCoCo HTML, XML and CSV reports; 80% line-coverage gate |
+| Static analysis | Detekt default rules plus project configuration; no suppressions |
+| Continuous integration | GitHub Actions runs `./gradlew clean build --stacktrace` on every push and pull request |
+| Documentation | README, report source, exported PDF, branching model and this record |
+| Release | Version 1.0.0 distribution and annotated tag, validated from `main` |
+
+## Maintenance rule
+
+A decision entry is added with the branch that implements it. Verification results are copied from the actual local or CI run rather than estimated. Generated build directories, reports and credentials remain outside version control.
