@@ -1,0 +1,35 @@
+# Project-specific Detekt configuration.
+# Default rules are enabled through buildUponDefaultConfig in build.gradle.kts.
+
+complexity:
+  LongMethod:
+    threshold: 80
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 8
+  TooManyFunctions:
+    thresholdInFiles: 20
+    thresholdInClasses: 20
+    thresholdInInterfaces: 20
+    thresholdInObjects: 20
+    thresholdInEnums: 20
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - Test
+
+style:
+  MagicNumber:
+    ignoreNumbers:
+      - "-1"
+      - "0"
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+    ignoreAnnotated:
+      - Test
+  MaxLineLength:
+    maxLineLength: 140

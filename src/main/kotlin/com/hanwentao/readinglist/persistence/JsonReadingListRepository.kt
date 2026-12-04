@@ -3,6 +3,7 @@ package com.hanwentao.readinglist.persistence
 import com.hanwentao.readinglist.domain.Book
 import com.hanwentao.readinglist.domain.PersistenceException
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import java.io.IOException
 import java.nio.charset.StandardCharsets
@@ -43,14 +44,18 @@ class JsonReadingListRepository(
             snapshot.books
         } catch (exception: PersistenceException) {
             throw exception
-        } catch (exception: Exception) {
+        } catch (exception: SerializationException) {
+            throw PersistenceException("Could not parse library data from $file", exception)
+        } catch (exception: IOException) {
             throw PersistenceException("Could not read library data from $file", exception)
         }
     }
 
     override fun save(books: List<Book>) {
         try {
-            val parent = file.toAbsolutePath().parent
+            val target = file.toAbsolutePath()
+            val parent = target.parent
+                ?: throw PersistenceException("Data file must have a parent directory: $file")
             Files.createDirectories(parent)
             val temporaryFile = Files.createTempFile(parent, "reading-list-", ".json")
             Files.writeString(
@@ -61,12 +66,12 @@ class JsonReadingListRepository(
             try {
                 Files.move(
                     temporaryFile,
-                    file,
+                    target,
                     StandardCopyOption.ATOMIC_MOVE,
                     StandardCopyOption.REPLACE_EXISTING,
                 )
             } catch (_: AtomicMoveNotSupportedException) {
-                Files.move(temporaryFile, file, StandardCopyOption.REPLACE_EXISTING)
+                Files.move(temporaryFile, target, StandardCopyOption.REPLACE_EXISTING)
             }
         } catch (exception: PersistenceException) {
             throw exception

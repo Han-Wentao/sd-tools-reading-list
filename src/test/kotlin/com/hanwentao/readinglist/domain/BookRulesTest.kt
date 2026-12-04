@@ -51,4 +51,23 @@ class BookRulesTest {
             BookRules.validate(validBook.copy(totalPages = 10, currentPage = 11))
         }
     }
+
+    @Test
+    fun `invalid metadata is rejected`() {
+        assertThrows<ValidationException> { BookRules.validate(validBook.copy(id = " ")) }
+        assertThrows<ValidationException> { BookRules.validate(validBook.copy(totalPages = 0)) }
+        assertThrows<ValidationException> {
+            BookRules.validate(
+                validBook.copy(rating = 6, status = ReadingStatus.FINISHED, currentPage = 400),
+            )
+        }
+        assertThrows<ValidationException> { BookRules.validate(validBook.copy(createdAt = "not-a-date")) }
+    }
+
+    @Test
+    fun `invalid tags are rejected`() {
+        assertThrows<ValidationException> { BookRules.validate(validBook.copy(tags = listOf(" "))) }
+        assertThrows<ValidationException> { BookRules.validate(validBook.copy(tags = listOf("a".repeat(31)))) }
+        assertThrows<ValidationException> { BookRules.validate(validBook.copy(tags = listOf("bad/tag"))) }
+    }
 }
