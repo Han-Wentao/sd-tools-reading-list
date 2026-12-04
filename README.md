@@ -158,6 +158,7 @@ The repository uses short-lived branches from `main`, one purpose per branch, a 
 | [#2](https://github.com/Han-Wentao/sd-tools-reading-list/pull/2) | `feat/reading-list-domain` | Domain model, CLI, persistence and tests |
 | [#3](https://github.com/Han-Wentao/sd-tools-reading-list/pull/3) | `feat/quality-gates-v2` | JaCoCo, Detekt and expanded quality-gate tests |
 | [#4](https://github.com/Han-Wentao/sd-tools-reading-list/pull/4) | `feat/submission-report` | Final README, project record, report source, PDF export and release notes |
+| [#5](https://github.com/Han-Wentao/sd-tools-reading-list/pull/5) | `build/release-automation` | Tag-triggered release publishing, final report sync and submission verification |
 
 ## Reflection
 

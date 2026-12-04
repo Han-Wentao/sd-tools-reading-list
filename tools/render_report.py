@@ -3,9 +3,23 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import re
 from pathlib import Path
+
+# ReportLab passes usedforsecurity to hashlib.md5 on some newer releases. The
+# Python/OpenSSL combination used for the assignment does not accept that
+# keyword, so remove it while preserving the original digest implementation.
+_original_md5 = hashlib.md5
+
+
+def _md5_compatible(*args, **kwargs):
+    kwargs.pop("usedforsecurity", None)
+    return _original_md5(*args, **kwargs)
+
+
+hashlib.md5 = _md5_compatible
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT

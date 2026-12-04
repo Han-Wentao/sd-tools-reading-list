@@ -29,7 +29,7 @@ The domain was kept deliberately compact so that the assessment focus remains on
 | Static analysis with no unresolved findings | Detekt integrated into `check`; current run has zero findings and no suppressions |
 | README and report | Complete README plus this Markdown source and exported PDF |
 | Project record | `docs/PROJECT_RECORD.md` records decisions, task ownership and the state of the toolchain |
-| Professional repository history | Four purposeful `feat/` branches merged through pull requests, with CI evidence |
+| Professional repository history | Five purposeful `feat/` and `build/` branches merged through pull requests, with CI evidence |
 | Versioned submission | Annotated release tag and packaged distribution published from `main` |
 
 ## 3. Architecture
@@ -99,10 +99,11 @@ The history is organised as a sequence of small, reviewable changes:
 | #2 | `feat/reading-list-domain` | Domain model, JSON persistence, CLI commands and tests |
 | #3 | `feat/quality-gates-v2` | JaCoCo gate, Detekt, additional tests and report upload |
 | #4 | `feat/submission-report` | README, project record, report, PDF export and release documentation |
+| #5 | `build/release-automation` | Tag-triggered release publishing, report sync and submission verification |
 
 Each branch was opened as a normal pull request against `main`. Pull request #3 was merged only after both its push and pull-request CI checks passed. The pull-request descriptions record the change scope and verification commands. The commit graph therefore records how the application was built, rather than compressing the work into a single final commit.
 
-The branching model is documented in `docs/BRANCHING_MODEL.md`. It describes naming, commit rules, the quality gate, merge policy and the release process. The contemporaneous decision and task record is kept in `docs/PROJECT_RECORD.md`.
+The branching model is documented in `docs/BRANCHING_MODEL.md`. It describes naming, commit rules, the quality gate, merge policy and the release process. The contemporaneous decision and task record is kept in `docs/PROJECT_RECORD.md`. Pull request #5 closes the remaining delivery gap by making a version tag the release input: the tag rebuilds the exact source, repeats the quality gate, smoke-tests the installed CLI and attaches the distribution and PDF to the GitHub release.
 
 ## 8. Reflection
 

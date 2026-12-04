@@ -46,6 +46,7 @@ For the individual assignment, the author performs a documented self-review of t
 | [#2](https://github.com/Han-Wentao/sd-tools-reading-list/pull/2) | `feat/reading-list-domain` | Validated domain model, JSON persistence, complete CLI and tests |
 | [#3](https://github.com/Han-Wentao/sd-tools-reading-list/pull/3) | `feat/quality-gates-v2` | JaCoCo coverage gate, Detekt, expanded tests and quality-report upload |
 | [#4](https://github.com/Han-Wentao/sd-tools-reading-list/pull/4) | `feat/submission-report` | Final README, project record, written branching model, report source, exported PDF and release notes |
+| [#5](https://github.com/Han-Wentao/sd-tools-reading-list/pull/5) | `build/release-automation` | Tag-triggered release publishing, final report sync and submission verification |
 
 ## Quality gate
 
