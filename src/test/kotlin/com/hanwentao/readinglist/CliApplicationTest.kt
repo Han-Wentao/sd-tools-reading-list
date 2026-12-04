@@ -48,10 +48,12 @@ class CliApplicationTest {
             ),
         )
         val listExit = app.run(arrayOf("--data", dataFile.toString(), "list"))
+        val bookId = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"").find(Files.readString(dataFile))!!.groupValues[1]
 
         assertEquals(0, addExit)
         assertEquals(0, listExit)
         assertContains(output.toString(), "Added")
+        assertContains(output.toString(), bookId)
         assertContains(output.toString(), "Clean Code")
         assertEquals("", errors.toString())
     }
@@ -83,6 +85,7 @@ class CliApplicationTest {
             ),
         )
         val id = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"").find(Files.readString(dataFile))!!.groupValues[1]
+        assertContains(output.toString(), id)
 
         resetOutput()
         assertEquals(0, app.run(arrayOf("--data", dataFile.toString(), "next")))

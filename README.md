@@ -19,6 +19,7 @@ The application is intentionally small enough to demonstrate a professional tool
 - Reject duplicate title/author pairs.
 - Persist a versioned JSON snapshot with atomic file replacement.
 - Return explicit exit codes and actionable error messages.
+- Print full book identifiers so `add`/`list` output can be passed directly to `show`, `update` and `remove`.
 - Print status and page-count statistics.
 
 ## Requirements
@@ -134,7 +135,7 @@ The persisted JSON also carries a `schemaVersion`, so incompatible future snapsh
 The latest local and CI runs are green:
 
 - 29 JUnit tests, 0 failures.
-- 92.49% line coverage (419 covered, 34 missed).
+- 92.46% line coverage (417 covered, 34 missed).
 - 70.35% branch coverage (159 covered, 67 missed).
 - JaCoCo line-coverage gate: 80%.
 - Detekt: no unresolved findings.
@@ -161,6 +162,7 @@ The repository uses short-lived branches from `main`, one purpose per branch, a 
 | [#5](https://github.com/Han-Wentao/sd-tools-reading-list/pull/5) | `build/release-automation` | Tag-triggered release publishing, final report sync and submission verification |
 | [#6](https://github.com/Han-Wentao/sd-tools-reading-list/pull/6) | `docs/correct-quality-evidence` | Corrected coverage evidence, regenerated PDF and v1.0.1 release preparation |
 | [#7](https://github.com/Han-Wentao/sd-tools-reading-list/pull/7) | `build/release-verification` | Added tag/version, persisted CLI and generated-state checks to release verification |
+| [#8](https://github.com/Han-Wentao/sd-tools-reading-list/pull/8) | `fix/cli-visible-ids` | Made displayed IDs usable for subsequent commands and extended the release smoke test through update/show |
 
 ## Reflection
 

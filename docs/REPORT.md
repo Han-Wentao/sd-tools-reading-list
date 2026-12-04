@@ -29,7 +29,7 @@ The domain was kept deliberately compact so that the assessment focus remains on
 | Static analysis with no unresolved findings | Detekt integrated into `check`; current run has zero findings and no suppressions |
 | README and report | Complete README plus this Markdown source and exported PDF |
 | Project record | `docs/PROJECT_RECORD.md` records decisions, task ownership and the state of the toolchain |
-| Professional repository history | Seven purposeful `feat/`, `build/` and `docs/` branches merged through pull requests, with CI evidence |
+| Professional repository history | Eight purposeful `feat/`, `build/`, `docs/` and `fix/` branches merged through pull requests, with CI evidence |
 | Versioned submission | Annotated release tag and packaged distribution published from `main` |
 
 ## 3. Architecture
@@ -62,7 +62,7 @@ kotlinx.serialization was selected for persistence because it is statically type
 
 JUnit 5 is used for tests. Domain and CLI tests are kept separate, and the service tests use a small in-memory repository so that business rules can be tested without touching the file system. Repository tests use temporary directories and exercise a missing file, a JSON round trip and malformed JSON.
 
-JaCoCo generates HTML, XML and CSV coverage reports. The build fails when line coverage falls below 80%. The current result is 92.49% line coverage and 70.35% branch coverage. The threshold is deliberately below the current value: it is a regression gate, not a target that encourages low-value tests.
+JaCoCo generates HTML, XML and CSV coverage reports. The build fails when line coverage falls below 80%. The current result is 92.46% line coverage and 70.35% branch coverage. The threshold is deliberately below the current value: it is a regression gate, not a target that encourages low-value tests.
 
 Detekt runs with the default rule set plus a small project configuration that adjusts function length, parameter count, function count, naming and magic-number exceptions for tests. No rule is suppressed. During integration Detekt exposed long parser and rendering methods; those were split into smaller helpers instead of being excluded.
 
@@ -73,7 +73,7 @@ GitHub Actions runs the same `clean build` command used locally. It publishes te
 The latest local run completed successfully:
 
 - 29 tests executed, with zero failures, errors or skipped tests.
-- JaCoCo line coverage: 92.49% (419 covered, 34 missed).
+- JaCoCo line coverage: 92.46% (417 covered, 34 missed).
 - JaCoCo branch coverage: 70.35% (159 covered, 67 missed).
 - Detekt: no unresolved findings.
 - Detekt suppressions: none.
@@ -85,6 +85,7 @@ Tests cover the following areas:
 - Progress updates, automatic final-page handling, statistics and removal.
 - Global and command-specific option parsing, duplicate options, missing values and numeric errors.
 - CLI success paths and explicit not-found, validation and persistence exit codes.
+- Displayed identifiers can be passed directly to update, show and remove in a later process.
 - JSON round trips, missing files and malformed persisted data.
 
 The tests are meaningful at both ends of the architecture. Domain tests prove business rules independently of the CLI. Application tests prove that parsing, service calls, output and exit codes compose correctly. Repository tests prove that the storage contract handles both success and failure.
@@ -102,10 +103,11 @@ The history is organised as a sequence of small, reviewable changes:
 | #5 | `build/release-automation` | Tag-triggered release publishing, report sync and submission verification |
 | #6 | `docs/correct-quality-evidence` | Corrected coverage evidence, regenerated PDF and v1.0.1 release preparation |
 | #7 | `build/release-verification` | Release checks for tag/version consistency, a persisted CLI round trip and generated-state hygiene |
+| #8 | `fix/cli-visible-ids` | Full IDs in CLI output and an update/show persistence check in the release workflow |
 
 Each branch was opened as a normal pull request against `main`. Pull request #3 was merged only after both its push and pull-request CI checks passed. The pull-request descriptions record the change scope and verification commands. The commit graph therefore records how the application was built, rather than compressing the work into a single final commit.
 
-The branching model is documented in `docs/BRANCHING_MODEL.md`. It describes naming, commit rules, the quality gate, merge policy and the release process. The contemporaneous decision and task record is kept in `docs/PROJECT_RECORD.md`. Pull request #5 made a version tag the release input: the tag rebuilds the exact source, repeats the quality gate, smoke-tests the installed CLI and attaches the distribution and PDF to the GitHub release. Pull request #6 corrects the reported coverage totals from the generated JaCoCo data and regenerates the PDF. Pull request #7 makes the release workflow reject a tag that does not match the project version and verifies an add/list persistence round trip in addition to `--help` before publishing the assessed v1.0.1 release.
+The branching model is documented in `docs/BRANCHING_MODEL.md`. It describes naming, commit rules, the quality gate, merge policy and the release process. The contemporaneous decision and task record is kept in `docs/PROJECT_RECORD.md`. Pull request #5 made a version tag the release input: the tag rebuilds the exact source, repeats the quality gate, smoke-tests the installed CLI and attaches the distribution and PDF to the GitHub release. Pull request #6 corrects the reported coverage totals from the generated JaCoCo data and regenerates the PDF. Pull request #7 makes the release workflow reject a tag that does not match the project version and verifies an add/list persistence round trip in addition to `--help` before publishing the assessed v1.0.1 release. Pull request #8 fixes a usability defect found during acceptance testing: the CLI previously displayed only the first eight characters of a UUID while commands required the complete value. Full identifiers are now shown, and the release workflow exercises add, update, show and list across separate process invocations.
 
 ## 8. Reflection
 

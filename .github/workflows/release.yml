@@ -38,13 +38,22 @@ jobs:
           cli="build/install/reading-list/bin/reading-list"
           "$cli" --help
           data_file="$(mktemp -d)/library.json"
-          "$cli" --data "$data_file" add \
+          created="$("$cli" --data "$data_file" add \
             --title "Release verification" \
             --author "CI" \
             --pages 100 \
-            --priority high
+            --priority high)"
+          printf '%s\n' "$created"
+          book_id="$(printf '%s\n' "$created" | sed -n 's/^Added \([^:]*\):.*/\1/p')"
+          test -n "$book_id"
+          "$cli" --data "$data_file" update "$book_id" --status finished --rating 5
+          shown="$("$cli" --data "$data_file" show "$book_id")"
+          printf '%s\n' "$shown"
+          grep -F "Status:      FINISHED" <<<"$shown"
+          grep -F "Rating:      5" <<<"$shown"
           listed="$("$cli" --data "$data_file" list)"
           printf '%s\n' "$listed"
+          grep -F "$book_id" <<<"$listed"
           grep -F "Release verification" <<<"$listed"
 
       - name: Collect release assets
